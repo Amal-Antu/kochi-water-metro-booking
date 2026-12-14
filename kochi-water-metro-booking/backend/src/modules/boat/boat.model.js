@@ -1,0 +1,16 @@
+const mongoose = require('mongoose');
+
+const BoatSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    capacity: { type: Number, required: false },
+    routeId: { type: mongoose.Schema.ObjectId, ref: "Route", required: true },
+    userId: { type: mongoose.Schema.ObjectId, ref: "User", required: true },
+    status: {
+      type: String,
+      enum: ["available", "unavailable"],
+      default: "available"
+    }
+  });
+  
+  module.exports = mongoose.model("Boat", BoatSchema);
+  
